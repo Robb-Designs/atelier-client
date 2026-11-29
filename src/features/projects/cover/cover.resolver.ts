@@ -1,6 +1,6 @@
 import { COVER_COMPOSITIONS } from "./cover.compositions";
 import { createSeededRandom, pickFrom } from "./cover.random";
-
+import { isCoverElementValid } from "./cover.validation";
 import type { CoverRecipe, ResolvedCoverComposition, } from "./cover.types";
 
 
@@ -12,6 +12,41 @@ export function resolveCoverComposition(
     if (!composition) {
         throw new Error(
             `Unknown cover composition: ${recipe.composition}`,
+        );
+    }
+
+    if (
+        !isCoverElementValid(
+            recipe.elements.hero,
+            composition.slots.hero.allowedFamilies,
+        )
+    ) {
+        throw new Error(
+            `Invalid hero element for composition: ${recipe.composition}`,
+        );
+    }
+
+    if (
+        recipe.elements.supporting &&
+        !isCoverElementValid(
+            recipe.elements.supporting,
+            composition.slots.supporting.allowedFamilies,
+        )
+    ) {
+        throw new Error(
+            `Invalid supporting element for composition: ${recipe.composition}`,
+        );
+    }
+
+    if (
+        recipe.elements.accent &&
+        !isCoverElementValid(
+            recipe.elements.accent,
+            composition.slots.accent.allowedFamilies,
+        )
+    ) {
+        throw new Error(
+            `Invalid accent element for composition: ${recipe.composition}`,
         );
     }
 
@@ -43,7 +78,7 @@ export function resolveCoverComposition(
                 random,
             ),
             bleed: composition.slots.supporting.bleed,
-        }: undefined;
+        } : undefined;
 
     const accent = recipe.elements.accent
         ? {
@@ -57,7 +92,7 @@ export function resolveCoverComposition(
                 random,
             ),
             bleed: composition.slots.accent.bleed,
-        }: undefined;
+        } : undefined;
 
     return {
         composition: recipe.composition,
