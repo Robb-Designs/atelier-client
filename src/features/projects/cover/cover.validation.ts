@@ -1,7 +1,6 @@
-import { COVER_ELEMENTS } from "./cover.elements.ts";
 import type { CoverElement, CoverElementId } from "./cover.types.ts";
 import type { CoverElementFamily } from "./cover.element-types.ts";
-import { ELEMENT_FAMILY_BY_ID } from "./cover.element-lookup";
+import { ELEMENT_FAMILY_BY_ID, getCoverElementDefinition } from "./cover.element-lookup";
 
 
 
@@ -23,26 +22,23 @@ export function isElementFamilyAllowed(
 export function isElementVariantValid(
     element: CoverElement,
 ): boolean {
-    const family = getElementFamily(element.id);
-    const definition = COVER_ELEMENTS[family][element.id];
+    const definition = getCoverElementDefinition(element.id);
 
-    return (
-        definition.variants as readonly string[]
-    ).includes(element.variant);
+    return definition.variants.includes(element.variant);
 }
 
 export function areElementDetailsValid(
     element: CoverElement,
 ): boolean {
-    const family = getElementFamily(element.id);
-    const definition = COVER_ELEMENTS[family][element.id];
+    const definition = getCoverElementDefinition(element.id);
+    const details = definition.details;
 
-    if (!definition.details) {
+    if (!details) {
         return !element.details || element.details.length === 0;
     }
 
     return (element.details ?? []).every((detail) =>
-        (definition.details as readonly string[]).includes(detail),
+        details.includes(detail),
     );
 }
 
