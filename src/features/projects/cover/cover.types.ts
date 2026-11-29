@@ -95,8 +95,8 @@ export type CoverElement =
 
 export type CoverCompositionElements = {
   hero: CoverElement;
-  supporting?: CoverElement;
-  accent?: CoverElement;
+  supporting?: CoverElement | null;
+  accent?: CoverElement | null;
 };
 
 export type CoverRecipe = {

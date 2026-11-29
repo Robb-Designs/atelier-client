@@ -1,6 +1,8 @@
 import { COVER_COMPOSITIONS } from "./cover.compositions";
 import { createSeededRandom, pickFrom } from "./cover.random";
 import { isCoverElementValid } from "./cover.validation";
+import { createCoverElement } from "./cover.element-selection";
+
 import type { CoverRecipe, ResolvedCoverComposition, } from "./cover.types";
 
 
@@ -51,14 +53,33 @@ export function resolveCoverComposition(
     }
 
     const random = createSeededRandom(recipe.seed);
+
+    const supportingElement =
+        recipe.elements.supporting === undefined
+            ? createCoverElement(
+                composition.slots.supporting.allowedFamilies,
+                random,
+            )
+            : recipe.elements.supporting;
+
+    const accentElement =
+        recipe.elements.accent === undefined
+            ? createCoverElement(
+                composition.slots.accent.allowedFamilies,
+                random,
+            )
+            : recipe.elements.accent;
+
     const heroPlacement = pickFrom(
         composition.slots.hero.placementZones,
         random,
     );
+
     const heroSize = pickFrom(
         composition.slots.hero.sizeRange,
         random,
     );
+
     const hero = {
         element: recipe.elements.hero,
         placement: heroPlacement,
@@ -66,9 +87,9 @@ export function resolveCoverComposition(
         bleed: composition.slots.hero.bleed,
     };
 
-    const supporting = recipe.elements.supporting
+    const supporting = supportingElement
         ? {
-            element: recipe.elements.supporting,
+            element: supportingElement,
             placement: pickFrom(
                 composition.slots.supporting.placementZones,
                 random,
@@ -78,11 +99,12 @@ export function resolveCoverComposition(
                 random,
             ),
             bleed: composition.slots.supporting.bleed,
-        } : undefined;
+        }
+        : undefined;
 
-    const accent = recipe.elements.accent
+    const accent = accentElement
         ? {
-            element: recipe.elements.accent,
+            element: accentElement,
             placement: pickFrom(
                 composition.slots.accent.placementZones,
                 random,
@@ -92,7 +114,8 @@ export function resolveCoverComposition(
                 random,
             ),
             bleed: composition.slots.accent.bleed,
-        } : undefined;
+        }
+        : undefined;
 
     return {
         composition: recipe.composition,
