@@ -56,3 +56,11 @@ export function isCoverElementValid(
         areElementDetailsValid(element)
     );
 }
+
+export function getAllowedElementIds(
+    allowedFamilies: readonly CoverElementFamily[],
+): CoverElementId[] {
+    return Object.entries(ELEMENT_FAMILY_BY_ID)
+        .filter(([, family]) => allowedFamilies.includes(family))
+        .map(([elementId]) => elementId as CoverElementId);
+}
