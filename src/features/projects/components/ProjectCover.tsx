@@ -21,6 +21,12 @@ export const ProjectCover: React.FC<ProjectCoverProps> = ({
   const resolved = resolveCoverComposition(recipe);
   const palette = COVER_PALETTES[recipe.palette];
 
+  const artworkColors = {
+    primary: palette.supporting.textPrimary,
+    secondary: palette.supporting.textSecondary,
+    accent: palette.accent || palette.base.textPrimary,
+  };
+
   return (
     <div
       className={className}
@@ -41,6 +47,7 @@ export const ProjectCover: React.FC<ProjectCoverProps> = ({
         placement={resolved.hero.placement}
         size={resolved.hero.size}
         bleed={resolved.hero.bleed}
+        colors={artworkColors}
       />
 
       {/* Supporting Element (if present) */}
@@ -50,6 +57,7 @@ export const ProjectCover: React.FC<ProjectCoverProps> = ({
           placement={resolved.supporting.placement}
           size={resolved.supporting.size}
           bleed={resolved.supporting.bleed}
+          colors={artworkColors}
         />
       )}
 
@@ -60,6 +68,7 @@ export const ProjectCover: React.FC<ProjectCoverProps> = ({
           placement={resolved.accent.placement}
           size={resolved.accent.size}
           bleed={resolved.accent.bleed}
+          colors={artworkColors}
         />
       )}
 
